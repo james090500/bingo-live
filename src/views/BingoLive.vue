@@ -5,7 +5,7 @@
                 class="container-fluid app-width d-flex align-items-center justify-content-between gap-3"
             >
                 <div class="d-flex align-items-center gap-2">
-                    <span class="brand-mark" aria-hidden="true">
+                    <span class="brand-mark">
                         <span></span><span></span><span></span><span></span>
                     </span>
                     <h1 class="brand mb-0">Bingo<span> Live</span></h1>
@@ -29,14 +29,7 @@
                     <span class="status-count">{{ called.length }}</span>
                     <span> / 90 called</span>
                 </div>
-                <div
-                    class="progress game-progress"
-                    role="progressbar"
-                    :aria-valuenow="called.length"
-                    aria-valuemin="0"
-                    aria-valuemax="90"
-                    aria-label="Numbers called"
-                >
+                <div class="progress game-progress" role="progressbar">
                     <div
                         class="progress-bar"
                         :style="{
@@ -47,11 +40,7 @@
                 <span class="remaining">{{ remaining }} left</span>
             </div>
 
-            <section
-                v-if="!checking"
-                class="game-panel caller-panel"
-                aria-labelledby="caller-title"
-            >
+            <section v-if="!checking" class="game-panel caller-panel">
                 <h2 id="caller-title" class="panel-label">
                     {{ remaining ? 'Current number' : 'Game complete' }}
                 </h2>
@@ -60,24 +49,14 @@
                         class="bingo-ball"
                         :class="{ 'empty-ball': current === null }"
                     >
-                        <div
-                            class="ball-inner"
-                            role="status"
-                            aria-live="polite"
-                            aria-atomic="true"
-                        >
+                        <div class="ball-inner" role="status">
                             <span
                                 v-if="current !== null"
                                 :key="current"
                                 class="ball-number"
                                 >{{ current }}</span
                             >
-                            <span
-                                v-else
-                                class="ball-placeholder"
-                                aria-label="No number drawn yet"
-                                >–</span
-                            >
+                            <span v-else class="ball-placeholder">–</span>
                         </div>
                     </div>
                 </div>
@@ -107,11 +86,7 @@
                 </div>
             </section>
 
-            <section
-                v-else
-                class="game-panel checking-panel"
-                aria-labelledby="checking-title"
-            >
+            <section v-else class="game-panel checking-panel">
                 <div class="checking-heading">
                     <h2 id="checking-title">Called numbers</h2>
                     <div class="legend">
@@ -122,7 +97,7 @@
                         >
                     </div>
                 </div>
-                <div class="number-grid" aria-label="All numbers from 1 to 90">
+                <div class="number-grid">
                     <div
                         v-for="column in numberColumns"
                         :key="column[0]"
@@ -136,7 +111,6 @@
                                 'is-called': calledSet.has(number),
                                 'is-current': number === current,
                             }"
-                            :aria-label="`${number}, ${calledSet.has(number) ? 'called' : 'not called'}`"
                         >
                             {{ number }}
                         </div>
@@ -159,13 +133,12 @@
                               ? 'Next number'
                               : 'Draw first number'
                     }}
-                    <span v-if="remaining" aria-hidden="true">→</span>
+                    <span v-if="remaining">→</span>
                 </button>
                 <button
                     class="btn check-button"
                     :class="{ 'return-button': checking }"
                     type="button"
-                    :aria-pressed="checking"
                     @click="checking = !checking"
                 >
                     {{ checking ? '← Back to caller' : 'View called numbers' }}
