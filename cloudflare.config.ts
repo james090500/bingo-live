@@ -5,6 +5,7 @@ export default defineConfig(() => {
         worker: {
             name: 'bingo-live',
             compatibilityDate: '2026-12-26',
+            workersDev: true,
             assets: {
                 notFoundHandling: 'single-page-application',
             },
