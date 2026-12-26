@@ -1,5 +1,5 @@
 <template>
-    <div class="app-shell">
+    <div class="app-shell d-flex flex-column min-vh-100 min-dvh-100">
         <BingoHeader
             :muted="muted"
             :can-reset="called.length > 0 && !rolling"
@@ -7,8 +7,13 @@
             @reset="reset"
         />
 
-        <main class="container-fluid app-width main-layout">
-            <BingoProgress :called-count="called.length" :total="TOTAL_NUMBERS" />
+        <main
+            class="container-fluid app-width main-layout d-flex flex-column flex-fill"
+        >
+            <BingoProgress
+                :called-count="called.length"
+                :total="TOTAL_NUMBERS"
+            />
 
             <BingoCelebration v-if="claim" />
             <BingoBall
@@ -38,7 +43,12 @@
 </template>
 
 <script>
-import { TOTAL_NUMBERS, nextNumber, restoreGame, saveGame } from '../utils/bingo.js'
+import {
+    TOTAL_NUMBERS,
+    nextNumber,
+    restoreGame,
+    saveGame,
+} from '../utils/bingo.js'
 import {
     createSounds,
     playSound as playGameSound,

@@ -1,13 +1,15 @@
 <template>
     <div
-        class="game-status d-flex align-items-center justify-content-between gap-3"
+        class="game-status d-flex align-items-center justify-content-between gap-3 fg-2 fw-semibold"
     >
-        <div class="status-label">
-            <span class="status-count">{{ calledCount }}</span>
+        <div class="text-nowrap">
+            <span class="status-count fg-white font-tabular-nums">{{
+                calledCount
+            }}</span>
             <span> / {{ total }} called</span>
         </div>
         <div
-            class="progress game-progress"
+            class="progress game-progress flex-grow-1"
             role="progressbar"
             :aria-valuenow="calledCount"
             :aria-valuemin="0"
@@ -15,13 +17,13 @@
             aria-label="Numbers called"
         >
             <div
-                class="progress-bar"
+                class="progress-bar rounded-pill"
                 :style="{
                     width: (calledCount / total) * 100 + '%',
                 }"
             ></div>
         </div>
-        <span class="remaining">{{ remaining }} left</span>
+        <span class="text-nowrap">{{ remaining }} left</span>
     </div>
 </template>
 

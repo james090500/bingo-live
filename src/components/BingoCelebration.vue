@@ -1,15 +1,26 @@
 <template>
-    <section class="game-panel claim-panel" aria-live="polite">
-        <div class="confetti" aria-hidden="true">
+    <section
+        class="card game-panel claim-panel flex-fill d-grid place-items-center text-center p-7 overflow-hidden"
+        aria-live="polite"
+    >
+        <div
+            class="confetti position-absolute z-0 pe-none overflow-hidden"
+            aria-hidden="true"
+        >
             <span
                 v-for="(piece, index) in confetti"
                 :key="index"
                 :style="piece"
             ></span>
         </div>
-        <div class="claim-content">
-            <div class="claim-symbol" aria-hidden="true">★</div>
-            <h2>CALLER!</h2>
+        <div class="claim-content position-relative z-1">
+            <div
+                class="claim-symbol d-grid place-items-center ratio-1x1 rounded-circle mx-auto"
+                aria-hidden="true"
+            >
+                ★
+            </div>
+            <h2 class="lh-1">CALLER!</h2>
             <p class="mb-0">Claim called — check the card</p>
         </div>
     </section>

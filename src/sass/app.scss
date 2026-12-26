@@ -1,152 +1,302 @@
 @use 'bootstrap/scss/bootstrap';
 
+// Bootstrap 6 theme tokens, plus the Bingo Live accent colours.
 :root {
     color-scheme: dark;
-    --bs-body-bg: #101b2c;
-    --bs-body-color: #f5f4ec;
-    --bs-body-font-family:
+    --bg-body: #101b2c;
+    --bg-1: #17263a;
+    --bg-2: #203249;
+    --bg-3: #293d55;
+    --bg-4: #30425a;
+    --fg-body: #f5f4ec;
+    --fg-2: #a7b4c7;
+    --border-color: #30425a;
+    --body-font-family:
         system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --surface: #17263a;
-    --line: #30425a;
-    --muted: #a7b4c7;
+    --focus-ring-color: white;
     --accent: #bdf57e;
     --ink: #152415;
 }
 
-* {
-    box-sizing: border-box;
-}
 body {
     min-width: 320px;
 }
+
 button {
     touch-action: manipulation;
 }
+
 .app-shell {
-    min-height: 100vh;
-    min-height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    background: radial-gradient(ellipse at 50% 35%, #233851 0, #101b2c 65%);
+    background: radial-gradient(
+        ellipse at 50% 35%,
+        #233851 0,
+        var(--bg-body) 65%
+    );
 }
+
 .app-width {
     max-width: 1100px;
     padding-inline: clamp(16px, 4vw, 48px);
 }
-.topbar {
-    border-bottom: 1px solid var(--line);
-    padding-block: 16px;
-}
+
 .brand {
     font-size: 1.4rem;
     font-weight: 800;
     letter-spacing: -0.05em;
-    white-space: nowrap;
+
+    span {
+        color: var(--accent);
+    }
 }
-.brand span {
-    color: var(--accent);
-}
+
 .brand-mark {
-    display: grid;
     grid-template-columns: repeat(2, 9px);
     gap: 3px;
     transform: rotate(-10deg);
-    margin-right: 4px;
+
+    span {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--accent);
+
+        &:last-child {
+            opacity: 0.35;
+        }
+    }
 }
-.brand-mark span {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--accent);
-}
-.brand-mark span:last-child {
-    opacity: 0.35;
-}
-.reset-button {
-    color: var(--muted);
-    border: 1px solid var(--line);
-    font-weight: 600;
-    border-radius: 10px;
-    padding: 8px 14px;
-}
-.reset-button:hover:not(:disabled) {
-    color: white;
-    border-color: var(--muted);
-}
-.reset-button:disabled {
-    color: var(--muted);
-    opacity: 0.45;
-}
+
 .main-layout {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
     gap: 18px;
     padding-block: clamp(16px, 2.5vh, 36px);
 }
+
+// Native Bootstrap buttons with branded component tokens.
+.btn {
+    --focus-ring-offset: 3px;
+}
+
+.toolbar-button {
+    --btn-padding-y: 8px;
+    --btn-padding-x: 14px;
+    --btn-border-radius: 10px;
+    --btn-color: var(--fg-2);
+    --btn-bg: var(--bg-2);
+    --btn-border-color: var(--border-color);
+    --btn-hover-color: white;
+    --btn-hover-bg: var(--bg-3);
+    --btn-hover-border-color: var(--fg-2);
+    --btn-disabled-color: var(--fg-2);
+    --btn-disabled-bg: var(--bg-2);
+    --btn-disabled-border-color: var(--border-color);
+    --btn-disabled-opacity: 0.45;
+}
+
+.actions {
+    grid-template-columns: 1.4fr 1fr;
+
+    .btn {
+        --btn-min-height: 64px;
+        --btn-border-radius: 14px;
+        --btn-font-size: clamp(1rem, 2vw, 1.25rem);
+        --btn-font-weight: 750;
+        --btn-gap: 12px;
+    }
+}
+
+.next-button {
+    --btn-bg: var(--accent);
+    --btn-color: var(--ink);
+    --btn-border-color: var(--accent);
+    --btn-hover-bg: #d5ffa8;
+    --btn-hover-color: var(--ink);
+    --btn-hover-border-color: #d5ffa8;
+    --btn-disabled-bg: var(--bg-3);
+    --btn-disabled-color: var(--fg-2);
+    --btn-disabled-border-color: #41536a;
+    --btn-disabled-opacity: 1;
+
+    &:active:not(:disabled) {
+        background-color: #9ddb62;
+        color: var(--ink);
+    }
+
+    span {
+        font-size: 1.4em;
+    }
+}
+
+.check-button {
+    --btn-bg: #1d3046;
+    --btn-color: var(--fg-body);
+    --btn-border-color: #41536a;
+    --btn-hover-bg: #2b4059;
+    --btn-hover-color: white;
+    --btn-hover-border-color: #71859d;
+    --btn-disabled-bg: #1d3046;
+    --btn-disabled-color: var(--fg-body);
+    --btn-disabled-border-color: #41536a;
+}
+
+.caller-button {
+    min-width: 180px;
+    --btn-font-weight: 750;
+    --btn-border-radius: 10px;
+    --btn-padding-y: 9px;
+    --btn-padding-x: 16px;
+    --btn-color: #ffd166;
+    --btn-bg: #ffd16612;
+    --btn-border-color: #ffd166;
+    --btn-hover-color: #ffd166;
+    --btn-hover-bg: #ffd1662b;
+    --btn-hover-border-color: #ffd166;
+    --btn-disabled-color: #ffd166;
+    --btn-disabled-bg: #ffd16612;
+    --btn-disabled-border-color: #ffd166;
+    --btn-disabled-opacity: 0.4;
+}
+
+// Bootstrap progress and cards: only project-specific tokens are overridden.
 .game-status {
-    color: var(--muted);
     font-size: 0.9rem;
-    font-weight: 600;
 }
-.status-label,
-.remaining {
-    white-space: nowrap;
-}
+
 .status-count {
     font-size: 1.25rem;
-    color: #fff;
-    font-variant-numeric: tabular-nums;
 }
+
 .game-progress {
-    flex: 1;
-    height: 7px;
-    border-radius: 10px;
-    background: #30425a;
+    --progress-height: 7px;
+    --progress-bg: var(--bg-4);
+    --progress-border-radius: 10px;
+    --progress-bar-bg: var(--accent);
+    --progress-bar-transition: width 0.25s ease;
 }
-.game-progress .progress-bar {
-    background: var(--accent);
-    border-radius: inherit;
-    transition: width 0.25s ease;
-}
+
 .game-panel {
-    border-radius: 24px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    box-shadow: 0 20px 50px #07111e45;
+    --card-border-radius: 24px;
+    --card-border-color: var(--border-color);
+    --card-bg: var(--bg-1);
+    --card-box-shadow: 0 20px 50px #07111e45;
 }
+
 .caller-panel {
-    flex: 1;
     min-height: 430px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
     padding: clamp(20px, 4vh, 42px) 16px 22px;
     gap: clamp(10px, 1.5vh, 18px);
 }
-.panel-label,
-.recent-label {
-    color: var(--muted);
+
+.panel-label {
     font-size: 0.8rem;
-    font-weight: 700;
-    text-transform: uppercase;
     letter-spacing: 0.13em;
-    margin: 0;
 }
+
+.game-hint {
+    min-height: 1.5em;
+    font-size: 0.95rem;
+}
+
+.recent-area {
+    gap: 10px;
+    min-height: 73px;
+}
+
+.mini-ball {
+    width: 38px;
+    height: 38px;
+    --border-color: #41536a;
+    background: var(--bg-3);
+    font-weight: 750;
+}
+
+.recent-empty {
+    font-size: 0.9rem;
+}
+
+// The UK board needs nine columns, not a standard twelve-column Bootstrap row.
+.checking-panel {
+    padding: clamp(14px, 3vw, 30px);
+}
+
+.checking-heading h2 {
+    font-size: clamp(1.3rem, 3vw, 1.75rem);
+    font-weight: 750;
+    letter-spacing: -0.04em;
+}
+
+.legend {
+    gap: 18px;
+    font-size: 0.8rem;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+}
+
+.called-dot {
+    background: var(--accent);
+}
+
+.uncalled-dot {
+    background: var(--bg-3);
+    border: 1px solid #71859d;
+}
+
+.number-grid {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: clamp(4px, 0.8vh, 8px);
+}
+
+.number-column {
+    gap: inherit;
+}
+
+.grid-number {
+    --border-color: #344762;
+    color: var(--fg-2);
+    background: var(--bg-2);
+    border-radius: 9px;
+    min-height: clamp(30px, 4.8vh, 56px);
+    font-size: clamp(1rem, 2.7vw, 1.8rem);
+
+    &.is-called {
+        background: var(--accent);
+        color: var(--ink);
+        --border-color: var(--accent);
+    }
+
+    &.is-current {
+        outline: 2px solid #fffdf4;
+        outline-offset: 2px;
+    }
+}
+
+@media (max-width: 575px) {
+    .actions {
+        grid-template-columns: 1fr;
+
+        .btn {
+            --btn-min-height: 56px;
+        }
+    }
+
+    .caller-panel {
+        min-height: 365px;
+    }
+
+    .grid-number {
+        border-radius: 5px;
+    }
+}
+
+// Custom ball artwork (the circular layout is handled by Bootstrap utilities).
 .ball-stage {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
+    isolation: isolate;
 }
+
 .bingo-ball {
     width: min(43vh, 500px, 82vw);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
     background: radial-gradient(
         circle at 35% 24%,
         #e1ffa5,
@@ -157,34 +307,33 @@ button {
         0 16px 40px #07111e70,
         inset 0 -7px 18px #3c6d4350;
     padding: min(4.7vh, 55px, 9vw);
+    will-change: transform;
 }
+
 .ball-inner {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
     background: #fffdf4;
-    display: grid;
-    place-items: center;
     color: #132239;
     border: 1px solid #ffffffb3;
     box-shadow: inset 0 -7px 14px #192b3e12;
     font-weight: 900;
     font-size: min(21vh, 245px, 39vw);
-    font-variant-numeric: tabular-nums;
-    line-height: 1;
     letter-spacing: -0.065em;
 }
+
 .ball-number {
     padding-right: 0.065em;
     animation: reveal 0.25s ease-out both;
 }
+
 .ball-placeholder {
     opacity: 0.3;
     padding-right: 0.065em;
 }
+
 .empty-ball {
     filter: saturate(0.8);
 }
+
 @keyframes reveal {
     from {
         opacity: 0;
@@ -195,218 +344,11 @@ button {
         transform: scale(1);
     }
 }
-.game-hint {
-    color: var(--muted);
-    min-height: 1.5em;
-    text-align: center;
-    font-size: 0.95rem;
-}
-.recent-area {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    align-items: center;
-    width: 100%;
-    min-height: 73px;
-    justify-content: flex-start;
-}
-.mini-ball {
-    width: 38px;
-    height: 38px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: #293d55;
-    color: #f5f4ec;
-    border: 1px solid #41536a;
-    font-size: 1rem;
-    font-weight: 750;
-    font-variant-numeric: tabular-nums;
-}
-.recent-empty {
-    color: var(--muted);
-    font-size: 0.9rem;
-}
-.actions {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: 12px;
-}
-.actions .btn {
-    min-height: 64px;
-    border-radius: 14px;
-    font-size: clamp(1rem, 2vw, 1.25rem);
-    font-weight: 750;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-}
-.next-button,
-.return-button {
-    background: var(--accent);
-    color: var(--ink);
-    border: 1px solid var(--accent);
-}
-.next-button:hover:not(:disabled),
-.return-button:hover {
-    background: #d5ffa8;
-    border-color: #d5ffa8;
-    color: var(--ink);
-}
-.next-button:active,
-.return-button:active {
-    background: #9ddb62 !important;
-    color: var(--ink) !important;
-}
-.next-button:disabled {
-    background: #293d55;
-    border-color: #41536a;
-    color: var(--muted);
-    opacity: 1;
-}
-.next-button span {
-    font-size: 1.4em;
-    line-height: 1;
-}
-.check-button:not(.return-button) {
-    color: #f5f4ec;
-    border: 1px solid #41536a;
-    background: #1d3046;
-}
-.check-button:not(.return-button):hover {
-    color: #fff;
-    background: #2b4059;
-    border-color: #71859d;
-}
-.return-button {
-    grid-column: 1 / -1;
-}
-.checking-panel {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 20px;
-    padding: clamp(14px, 3vw, 30px);
-}
-.checking-heading {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-}
-.checking-heading h2 {
-    font-size: clamp(1.3rem, 3vw, 1.75rem);
-    margin: 0;
-    font-weight: 750;
-    letter-spacing: -0.04em;
-}
-.legend {
-    display: flex;
-    gap: 18px;
-    font-size: 0.8rem;
-    color: var(--muted);
-}
-.legend span {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-.legend-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    display: inline-block;
-}
-.called-dot {
-    background: var(--accent);
-}
-.uncalled-dot {
-    background: #293d55;
-    border: 1px solid #71859d;
-}
-.number-grid {
-    display: grid;
-    grid-template-columns: repeat(9, minmax(0, 1fr));
-    gap: clamp(4px, 0.8vh, 8px);
-}
-.number-column {
-    display: flex;
-    flex-direction: column;
-    gap: inherit;
-}
-.grid-number {
-    min-width: 0;
-    border: 1px solid #344762;
-    color: #a7b4c7;
-    background: #203249;
-    border-radius: 9px;
-    display: grid;
-    place-items: center;
-    min-height: clamp(30px, 4.8vh, 56px);
-    font-size: clamp(1rem, 2.7vw, 1.8rem);
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-}
-.grid-number.is-called {
-    background: var(--accent);
-    color: var(--ink);
-    border-color: var(--accent);
-}
-.grid-number.is-current {
-    outline: 2px solid #fffdf4;
-    outline-offset: 2px;
-}
-.btn:focus-visible {
-    outline: 3px solid #fff;
-    outline-offset: 3px;
-    box-shadow: none;
-}
-@media (max-width: 575px) {
-    .actions {
-        grid-template-columns: 1fr;
-    }
-    .actions .btn {
-        min-height: 56px;
-    }
-    .caller-panel {
-        min-height: 365px;
-    }
-    .grid-number {
-        border-radius: 5px;
-    }
-}
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation: none !important;
-        transition: none !important;
-    }
-}
 
 // Animated ball draw and claim effects
-.ball-stage {
-    position: relative;
-    isolation: isolate;
-}
-
-.bingo-ball {
-    position: relative;
-    z-index: 1;
-    will-change: transform;
-}
-
 .ball-orbit {
-    position: absolute;
     width: min(44vh, 515px, 83vw);
-    aspect-ratio: 1;
     border: 2px solid transparent;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 0;
 }
 
 .is-rolling .ball-orbit {
@@ -431,9 +373,7 @@ button {
 }
 
 .rolling-dots {
-    display: flex;
     gap: clamp(8px, 2vw, 18px);
-    align-items: center;
 
     i {
         width: clamp(15px, 3vw, 32px);
@@ -517,47 +457,15 @@ button {
     }
 }
 
-.claim-controls {
-    display: flex;
-    justify-content: center;
-
-    .caller-button {
-        font-weight: 750;
-        border-radius: 10px;
-        min-width: 180px;
-        padding: 9px 16px;
-        border: 1px solid currentColor;
-        color: #ffd166;
-        background: #ffd16612;
-
-        &:hover:not(:disabled) {
-            background: #ffd1662b;
-        }
-
-        &:disabled {
-            opacity: 0.4;
-        }
-    }
-}
-
 .claim-panel {
-    position: relative;
-    overflow: hidden;
     isolation: isolate;
-    flex: 1;
     min-height: 380px;
-    display: grid;
-    place-items: center;
-    padding: 24px;
     --claim-colour: #ffd166;
-    background: radial-gradient(ellipse at center, #645135, var(--surface) 70%);
-    border-color: var(--claim-colour);
-    text-align: center;
+    --card-border-color: var(--claim-colour);
+    background: radial-gradient(ellipse at center, #645135, var(--bg-1) 70%);
 }
 
 .claim-content {
-    position: relative;
-    z-index: 1;
     animation: claim-pop 0.65s cubic-bezier(0.17, 0.85, 0.35, 1.25) both;
 
     h2 {
@@ -565,7 +473,6 @@ button {
         font-weight: 900;
         letter-spacing: -0.065em;
         color: var(--claim-colour);
-        line-height: 1;
         text-shadow: 0 0 30px
             color-mix(in srgb, var(--claim-colour) 35%, transparent);
         margin: 0 0 0.2em;
@@ -579,12 +486,8 @@ button {
 
 .claim-symbol {
     width: clamp(64px, 12vw, 108px);
-    aspect-ratio: 1;
-    margin: 0 auto 18px;
-    display: grid;
-    place-items: center;
+    margin-bottom: 18px;
     background: var(--claim-colour);
-    border-radius: 50%;
     color: #17263a;
     font-size: clamp(2.5rem, 7vw, 4rem);
     font-weight: 850;
@@ -593,11 +496,7 @@ button {
 }
 
 .confetti {
-    position: absolute;
     inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    overflow: hidden;
 
     span {
         position: absolute;
@@ -646,15 +545,19 @@ button {
 }
 
 @media (max-width: 575px) {
-    .topbar .app-width {
-        flex-wrap: wrap;
-    }
     .claim-panel {
         min-height: 340px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
     .ball-orbit,
     .confetti {
         display: none;
@@ -687,4 +590,13 @@ button {
         min-height: 59px;
         gap: 6px;
     }
+}
+
+// Give the caller more horizontal room on a fullscreen TV or projector.
+:fullscreen .app-width {
+    max-width: 1450px;
+}
+
+:-webkit-full-screen .app-width {
+    max-width: 1450px;
 }
