@@ -2,7 +2,7 @@
     <div class="app-shell d-flex flex-column min-vh-100 min-dvh-100">
         <BingoHeader
             :muted="muted"
-            :can-reset="called.length > 0 && !rolling"
+            :can-reset="called.length > 0"
             @toggle-sound="toggleSound"
             @reset="reset"
         />
@@ -21,7 +21,6 @@
                 :current="current"
                 :recent="recent"
                 :remaining="remaining"
-                :rolling="rolling"
                 :revealed="revealed"
             />
             <BingoBoard v-else :called="called" :current="current" />
@@ -29,7 +28,6 @@
             <BingoControls
                 :claim="claim"
                 :checking="checking"
-                :rolling="rolling"
                 :called-count="called.length"
                 :remaining="remaining"
                 @draw="draw"
@@ -62,8 +60,6 @@ import BingoBoard from '../components/BingoBoard.vue'
 import BingoControls from '../components/BingoControls.vue'
 import BingoCelebration from '../components/BingoCelebration.vue'
 
-const ROLL_DURATION = 1800
-
 export default {
     components: {
         BingoHeader,
@@ -80,9 +76,7 @@ export default {
             called: [],
             checking: false,
             storage: null,
-            rolling: false,
             revealed: false,
-            drawTimer: null,
             claim: false,
             muted: false,
             sounds: {},
@@ -119,46 +113,31 @@ export default {
     },
 
     beforeUnmount() {
-        clearTimeout(this.drawTimer)
         this.stopSounds()
     },
 
     methods: {
         draw() {
-            if (this.rolling || this.checking || this.claim || !this.remaining)
-                return
+            if (this.checking || this.claim || !this.remaining) return
 
-            this.revealed = false
-            this.rolling = true
-            this.playSound('roll')
+            const number = nextNumber(this.called)
+            if (number === null) return
 
-            this.drawTimer = setTimeout(() => {
-                const number = nextNumber(this.called)
-                if (number !== null) {
-                    this.called.push(number)
-                    saveGame(this.storage, this.called)
-                    this.revealed = true
-                }
-                this.rolling = false
-                this.drawTimer = null
-            }, ROLL_DURATION)
+            this.called.push(number)
+            this.revealed = true
+            saveGame(this.storage, this.called)
+            this.playSound('select')
         },
 
         announceClaim() {
-            if (
-                this.rolling ||
-                this.claim ||
-                this.checking ||
-                !this.called.length
-            )
-                return
+            if (this.claim || this.checking || !this.called.length) return
             this.revealed = false
             this.claim = true
             this.playSound('claim')
         },
 
         toggleChecking() {
-            if (this.rolling || this.claim) return
+            if (this.claim) return
             this.revealed = false
             this.checking = !this.checking
         },
@@ -187,7 +166,6 @@ export default {
         },
 
         reset() {
-            if (this.rolling) return
             if (
                 !window.confirm(
                     'Start a new game? All called numbers will be cleared.',

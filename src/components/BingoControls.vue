@@ -20,17 +20,15 @@
             v-if="!checking"
             class="btn next-button"
             type="button"
-            :disabled="remaining === 0 || rolling"
+            :disabled="remaining === 0"
             @click="$emit('draw')"
         >
             {{
-                rolling
-                    ? 'Drawing…'
-                    : !remaining
-                      ? 'All numbers called'
-                      : calledCount
-                        ? 'Next number'
-                        : 'Draw first number'
+                !remaining
+                    ? 'All numbers called'
+                    : calledCount
+                      ? 'Next number'
+                      : 'Draw first number'
             }}
             <span v-if="remaining" class="lh-1">→</span>
         </button>
@@ -38,7 +36,6 @@
             class="btn"
             :class="checking ? 'next-button grid-cols-fill' : 'check-button'"
             type="button"
-            :disabled="rolling"
             @click="$emit('toggle-checking')"
         >
             {{ checking ? '← Back to caller' : 'View called numbers' }}
@@ -48,7 +45,7 @@
         <button
             class="btn caller-button"
             type="button"
-            :disabled="rolling || !calledCount"
+            :disabled="!calledCount"
             @click="$emit('announce-claim')"
         >
             Caller!
@@ -61,7 +58,6 @@ export default {
     props: {
         claim: Boolean,
         checking: Boolean,
-        rolling: Boolean,
         calledCount: { type: Number, required: true },
         remaining: { type: Number, required: true },
     },

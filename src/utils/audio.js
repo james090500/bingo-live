@@ -1,6 +1,6 @@
 export function createSounds(base, AudioClass = Audio) {
     const sounds = {
-        roll: new AudioClass(`${base}sounds/roll.wav`),
+        select: new AudioClass(`${base}sounds/select.wav`),
         claim: new AudioClass(`${base}sounds/claim.wav`),
     }
 
