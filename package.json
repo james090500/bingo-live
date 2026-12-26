@@ -1,0 +1,23 @@
+{
+    "name": "bingo-live",
+    "version": "0.0.1",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "preview": "vite preview",
+        "format": "bun lint --fix && bun fmt",
+        "test": "bun test"
+    },
+    "dependencies": {
+        "bootstrap": "6.0.0-alpha.2",
+        "sass": "^2.3.0",
+        "vue": "^3.5.47"
+    },
+    "devDependencies": {
+        "@vitejs/plugin-vue": "^6.1.1",
+        "cf": "^1.4.0",
+        "vite": "^8.4.2"
+    }
+}
