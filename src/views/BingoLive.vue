@@ -1,179 +1,87 @@
 <template>
     <div class="app-shell">
-        <header class="topbar">
-            <div
-                class="container-fluid app-width d-flex align-items-center justify-content-between gap-3"
-            >
-                <div class="d-flex align-items-center gap-2">
-                    <span class="brand-mark">
-                        <span></span><span></span><span></span><span></span>
-                    </span>
-                    <h1 class="brand mb-0">Bingo<span> Live</span></h1>
-                </div>
-                <button
-                    class="btn reset-button"
-                    type="button"
-                    :disabled="!called.length"
-                    @click="reset"
-                >
-                    New game
-                </button>
-            </div>
-        </header>
+        <BingoHeader
+            :muted="muted"
+            :can-reset="called.length > 0 && !rolling"
+            @toggle-sound="toggleSound"
+            @reset="reset"
+        />
 
         <main class="container-fluid app-width main-layout">
-            <div
-                class="game-status d-flex align-items-center justify-content-between gap-3"
-            >
-                <div class="status-label">
-                    <span class="status-count">{{ called.length }}</span>
-                    <span> / 90 called</span>
-                </div>
-                <div class="progress game-progress" role="progressbar">
-                    <div
-                        class="progress-bar"
-                        :style="{
-                            width: (called.length / TOTAL_NUMBERS) * 100 + '%',
-                        }"
-                    ></div>
-                </div>
-                <span class="remaining">{{ remaining }} left</span>
-            </div>
+            <BingoProgress :called-count="called.length" :total="TOTAL_NUMBERS" />
 
-            <section v-if="!checking" class="game-panel caller-panel">
-                <h2 id="caller-title" class="panel-label">
-                    {{ remaining ? 'Current number' : 'Game complete' }}
-                </h2>
-                <div class="ball-stage">
-                    <div
-                        class="bingo-ball"
-                        :class="{ 'empty-ball': current === null }"
-                    >
-                        <div class="ball-inner" role="status">
-                            <span
-                                v-if="current !== null"
-                                :key="current"
-                                class="ball-number"
-                                >{{ current }}</span
-                            >
-                            <span v-else class="ball-placeholder">–</span>
-                        </div>
-                    </div>
-                </div>
-                <p class="game-hint mb-0">
-                    {{
-                        !called.length
-                            ? 'Ready to play? Draw the first number.'
-                            : !remaining
-                              ? 'All 90 numbers have been called.'
-                              : ' '
-                    }}
-                </p>
-                <div class="recent-area">
-                    <span class="recent-label">Previous calls</span>
-                    <div
-                        v-if="recent.length"
-                        class="d-flex justify-content-center flex-wrap gap-2"
-                    >
-                        <span
-                            v-for="number in recent"
-                            :key="number"
-                            class="mini-ball"
-                            >{{ number }}</span
-                        >
-                    </div>
-                    <span v-else class="recent-empty">None yet</span>
-                </div>
-            </section>
+            <BingoCelebration v-if="claim" />
+            <BingoBall
+                v-else-if="!checking"
+                :current="current"
+                :recent="recent"
+                :remaining="remaining"
+                :rolling="rolling"
+                :revealed="revealed"
+            />
+            <BingoBoard v-else :called="called" :current="current" />
 
-            <section v-else class="game-panel checking-panel">
-                <div class="checking-heading">
-                    <h2 id="checking-title">Called numbers</h2>
-                    <div class="legend">
-                        <span><i class="legend-dot called-dot"></i>Called</span>
-                        <span
-                            ><i class="legend-dot uncalled-dot"></i>Not
-                            called</span
-                        >
-                    </div>
-                </div>
-                <div class="number-grid">
-                    <div
-                        v-for="column in numberColumns"
-                        :key="column[0]"
-                        class="number-column"
-                    >
-                        <div
-                            v-for="number in column"
-                            :key="number"
-                            class="grid-number"
-                            :class="{
-                                'is-called': calledSet.has(number),
-                                'is-current': number === current,
-                            }"
-                        >
-                            {{ number }}
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <div class="actions">
-                <button
-                    v-if="!checking"
-                    class="btn next-button"
-                    type="button"
-                    :disabled="remaining === 0"
-                    @click="draw"
-                >
-                    {{
-                        !remaining
-                            ? 'All numbers called'
-                            : called.length
-                              ? 'Next number'
-                              : 'Draw first number'
-                    }}
-                    <span v-if="remaining">→</span>
-                </button>
-                <button
-                    class="btn check-button"
-                    :class="{ 'return-button': checking }"
-                    type="button"
-                    @click="checking = !checking"
-                >
-                    {{ checking ? '← Back to caller' : 'View called numbers' }}
-                </button>
-            </div>
+            <BingoControls
+                :claim="claim"
+                :checking="checking"
+                :rolling="rolling"
+                :called-count="called.length"
+                :remaining="remaining"
+                @draw="draw"
+                @toggle-checking="toggleChecking"
+                @announce-claim="announceClaim"
+                @check-claim="checkClaim"
+                @dismiss-claim="claim = false"
+            />
         </main>
     </div>
 </template>
 
 <script>
+import { TOTAL_NUMBERS, nextNumber, restoreGame, saveGame } from '../utils/bingo.js'
 import {
-    numberColumns,
-    TOTAL_NUMBERS,
-    nextNumber,
-    restoreGame,
-    saveGame,
-} from '../bingo.js'
+    createSounds,
+    playSound as playGameSound,
+    stopSounds as stopGameSounds,
+} from '../utils/audio.js'
+
+import BingoHeader from '../components/BingoHeader.vue'
+import BingoProgress from '../components/BingoProgress.vue'
+import BingoBall from '../components/BingoBall.vue'
+import BingoBoard from '../components/BingoBoard.vue'
+import BingoControls from '../components/BingoControls.vue'
+import BingoCelebration from '../components/BingoCelebration.vue'
+
+const ROLL_DURATION = 1800
 
 export default {
+    components: {
+        BingoHeader,
+        BingoProgress,
+        BingoBall,
+        BingoBoard,
+        BingoControls,
+        BingoCelebration,
+    },
+
     data() {
         return {
-            numberColumns,
             TOTAL_NUMBERS,
             called: [],
             checking: false,
             storage: null,
+            rolling: false,
+            revealed: false,
+            drawTimer: null,
+            claim: false,
+            muted: false,
+            sounds: {},
         }
     },
 
     computed: {
         current() {
             return this.called.at(-1) ?? null
-        },
-        calledSet() {
-            return new Set(this.called)
         },
         remaining() {
             return TOTAL_NUMBERS - this.called.length
@@ -191,18 +99,85 @@ export default {
         }
 
         this.called = restoreGame(this.storage)
+        try {
+            this.muted = this.storage?.getItem('bingo-live.muted') === 'true'
+        } catch {
+            // Sound preferences are optional.
+        }
+
+        this.sounds = createSounds(import.meta.env.BASE_URL)
+    },
+
+    beforeUnmount() {
+        clearTimeout(this.drawTimer)
+        this.stopSounds()
     },
 
     methods: {
         draw() {
-            const number = nextNumber(this.called)
-            if (number === null) return
+            if (this.rolling || this.checking || this.claim || !this.remaining)
+                return
 
-            this.called.push(number)
-            saveGame(this.storage, this.called)
+            this.revealed = false
+            this.rolling = true
+            this.playSound('roll')
+
+            this.drawTimer = setTimeout(() => {
+                const number = nextNumber(this.called)
+                if (number !== null) {
+                    this.called.push(number)
+                    saveGame(this.storage, this.called)
+                    this.revealed = true
+                }
+                this.rolling = false
+                this.drawTimer = null
+            }, ROLL_DURATION)
+        },
+
+        announceClaim() {
+            if (
+                this.rolling ||
+                this.claim ||
+                this.checking ||
+                !this.called.length
+            )
+                return
+            this.revealed = false
+            this.claim = true
+            this.playSound('claim')
+        },
+
+        toggleChecking() {
+            if (this.rolling || this.claim) return
+            this.revealed = false
+            this.checking = !this.checking
+        },
+
+        checkClaim() {
+            this.claim = false
+            this.checking = true
+        },
+
+        playSound(name) {
+            if (!this.muted) playGameSound(this.sounds, name)
+        },
+
+        stopSounds() {
+            stopGameSounds(this.sounds)
+        },
+
+        toggleSound() {
+            this.muted = !this.muted
+            if (this.muted) this.stopSounds()
+            try {
+                this.storage?.setItem('bingo-live.muted', String(this.muted))
+            } catch {
+                // Keep the setting for this session even without storage.
+            }
         },
 
         reset() {
+            if (this.rolling) return
             if (
                 !window.confirm(
                     'Start a new game? All called numbers will be cleared.',
@@ -210,8 +185,11 @@ export default {
             )
                 return
 
+            this.stopSounds()
             this.called = []
             this.checking = false
+            this.claim = false
+            this.revealed = false
             saveGame(this.storage, this.called)
         },
     },
